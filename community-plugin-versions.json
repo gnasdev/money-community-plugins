@@ -1,0 +1,28 @@
+{
+  "hello-gnas": [
+    {
+      "version": "1.0.0",
+      "tag": "hello-gnas-1.0.0",
+      "minAppVersion": "1.0.0",
+      "reviewedAt": "2026-12-23",
+      "files": {
+        "manifest.json": "20050f462a5bc854152e5cc5728cc4d3468bcaefce25a4b381d3cfe70fad0691",
+        "main.js": "9c96df5444f2639ecb40df305975e09f0e1e6d9cd7a1f4d5f50503dd47a05584",
+        "styles.css": "54322dd3d27aec2a5c79133861fd0f910f025df21408e52835077c85160c5890"
+      }
+    }
+  ],
+  "money-wallet-summary": [
+    {
+      "version": "1.0.0",
+      "tag": "money-wallet-summary-1.0.0",
+      "minAppVersion": "1.0.0",
+      "reviewedAt": "2026-12-23",
+      "files": {
+        "manifest.json": "bfde28c97e3772436707fc540be0993494b10524ad024a52103d76c6fe4dbe8b",
+        "main.js": "5748fef7c19f8d51029cd35375138846faccc62733991b2489d6a9b3d233b88f",
+        "styles.css": "a03ec27c66d73955ec925b3659f1fb07a3a3879f1572a22dcf7a209e51965d1a"
+      }
+    }
+  ]
+}

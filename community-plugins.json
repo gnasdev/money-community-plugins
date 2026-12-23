@@ -1,0 +1,24 @@
+[
+  {
+    "id": "hello-gnas",
+    "name": "Xin chào",
+    "author": "gnasdev",
+    "description": "Plugin mẫu: một lệnh, một trang, một tuỳ chọn và dữ liệu riêng.",
+    "repo": "gnasdev/money-community-plugins",
+    "apps": [
+      "money"
+    ],
+    "readme": "samples/hello-gnas/README.md"
+  },
+  {
+    "id": "money-wallet-summary",
+    "name": "Thu chi theo ví",
+    "author": "gnasdev",
+    "description": "Bảng số dư và tổng thu chi tháng này của từng ví. Chỉ đọc.",
+    "repo": "gnasdev/money-community-plugins",
+    "apps": [
+      "money"
+    ],
+    "readme": "samples/money-wallet-summary/README.md"
+  }
+]

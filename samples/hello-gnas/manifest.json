@@ -1,0 +1,10 @@
+{
+  "id": "hello-gnas",
+  "name": "Xin chào",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "author": "gnasdev",
+  "authorUrl": "https://github.com/gnasdev",
+  "description": "Plugin mẫu: một lệnh, một trang, một tuỳ chọn và dữ liệu riêng.",
+  "apps": ["engreel", "money"]
+}

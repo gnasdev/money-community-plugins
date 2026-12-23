@@ -1,0 +1,15 @@
+.money-wallet-summary {
+  display: grid;
+  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fill, minmax(min(16rem, 100%), 1fr));
+  margin-top: 0.75rem;
+}
+.money-wallet-summary section {
+  border: 1px solid color-mix(in srgb, currentColor 20%, transparent);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+.money-wallet-summary h3 {
+  font-weight: 700;
+}

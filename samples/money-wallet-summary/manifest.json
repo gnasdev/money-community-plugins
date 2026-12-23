@@ -1,0 +1,10 @@
+{
+  "id": "money-wallet-summary",
+  "name": "Thu chi theo ví",
+  "version": "1.0.0",
+  "minAppVersion": "1.0.0",
+  "author": "gnasdev",
+  "authorUrl": "https://github.com/gnasdev",
+  "description": "Bảng số dư và tổng thu chi tháng này của từng ví. Chỉ đọc.",
+  "apps": ["money"]
+}
