@@ -1,14 +1,47 @@
 # Gửi plugin vào danh mục
 
 1. Repo plugin public, có `README.md`, `LICENSE`, `manifest.json`.
-2. Tạo GitHub release có tag **đúng bằng** `version` (không có `v`), đính kèm `manifest.json`, `main.js`, `styles.css` (nếu có). Đừng sửa file của release đã gửi: hash sẽ lệch và app từ chối.
+2. Tạo GitHub release đính kèm `manifest.json`, `main.js`, `styles.css` (nếu có). Tag là `version` (không có `v`); tag khác thì phải ghi vào `tag` của bản ghim. Đừng sửa file của release đã gửi: hash sẽ lệch và app từ chối.
 3. Tính hash: `shasum -a 256 manifest.json main.js styles.css`.
-4. Mở pull request vào repo này:
-   - thêm một mục vào `community-plugins.json`;
-   - thêm bản ghim vào `community-plugin-versions.json`.
-5. CI chạy `scripts/validate.mjs`. Chủ repo đọc mã rồi gộp.
+4. Mở pull request vào repo này, sửa hai file dưới đây.
+5. CI chạy `scripts/validate.mjs`: tải file từ release, kiểm cỡ, hash và `manifest.json`. Chủ repo đọc mã rồi gộp.
 
-Phiên bản mới cũng đi bằng pull request: chỉ thêm bản ghim mới. Bản ghim đã gộp không được sửa.
+Thêm một mục vào mảng trong `community-plugins.json`:
+
+```json
+{
+  "id": "my-report",
+  "name": "Báo cáo của tôi",
+  "author": "Tên bạn",
+  "description": "Một câu mô tả.",
+  "repo": "ten-ban/my-report",
+  "apps": ["money"]
+}
+```
+
+`id` phải trùng `id` trong `manifest.json`. `apps` ở đây chỉ ghi `money`; plugin dùng cho cả engreel thì gửi thêm vào [engreel-community-plugins](https://github.com/gnasdev/engreel-community-plugins). App hiển thị `README.md` của repo; muốn file khác thì thêm `"readme": "đường/dẫn.md"`.
+
+Thêm bản ghim vào `community-plugin-versions.json`, dưới khoá là `id`:
+
+```json
+"my-report": [
+  {
+    "version": "1.0.0",
+    "tag": "1.0.0",
+    "minAppVersion": "1.0.0",
+    "reviewedAt": "2026-01-31",
+    "files": {
+      "manifest.json": "<sha256>",
+      "main.js": "<sha256>",
+      "styles.css": "<sha256>"
+    }
+  }
+]
+```
+
+`version` và `minAppVersion` phải trùng `manifest.json`. Bỏ dòng `styles.css` nếu không có file này.
+
+Phiên bản mới cũng đi bằng pull request: chỉ thêm bản ghim mới vào mảng. Bản ghim đã gộp không được sửa.
 
 ## Luật
 
