@@ -41,7 +41,9 @@ Thêm bản ghim vào `community-plugin-versions.json`, dưới khoá là `id`:
 
 `version` và `minAppVersion` phải trùng `manifest.json`. Bỏ dòng `styles.css` nếu không có file này.
 
-Phiên bản mới cũng đi bằng pull request: chỉ thêm bản ghim mới vào mảng. Bản ghim đã gộp không được sửa.
+Phiên bản mới cũng đi bằng pull request: chỉ thêm bản ghim mới vào mảng. Bản ghim đã gộp không được sửa, và chỉ được xoá khi id (hoặc phiên bản) đã nằm trong `community-plugins-removed.json` hay `community-plugin-blocklist.json`. Đổi `repo` thì CI tải lại mọi bản ghim từ repo mới. Khi push lên `main`, CI so với commit trước đó; mỗi ngày CI tải lại và so hash mọi bản ghim.
+
+Bộ kiểm áp cùng giới hạn với app: phiên bản `x.y.z` không có số 0 đứng đầu, `minAppVersion` không cao hơn API hiện có (`1.0.0`, sửa `API_VERSION` trong `scripts/validate.mjs` khi app tăng API), id tối đa 64 ký tự, `name` 60, `author` 80, `description` 300.
 
 ## Luật
 

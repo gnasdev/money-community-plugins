@@ -3,6 +3,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
@@ -14,9 +17,12 @@ jobs:
           path: head
       - uses: actions/checkout@v5
         with:
-          ref: ${{ github.event.pull_request.base.sha || github.sha }}
+          ref: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
           path: base
       - uses: actions/setup-node@v5
         with:
           node-version: 24
       - run: node base/scripts/validate.mjs head base
+        env:
+          VERIFY_ALL: ${{ (github.event_name == 'schedule' || github.event_name == 'workflow_dispatch') && '1' || '' }}
+      - run: node --test head/scripts/validate.test.mjs
